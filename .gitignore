@@ -1,0 +1,16 @@
+# Virtual environments
+.venv/
+venv/
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sphinx / documentation build output
+_build/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
