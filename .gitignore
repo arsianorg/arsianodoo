@@ -1,12 +1,64 @@
+# Environment files & local secrets
+.env
+.env.*
+!.env.example
+
 # Virtual environments
 .venv/
 venv/
-.env
 
-# Python caches
+# Python caches, builds & test artifacts
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local logs
+logs/
+log/
+*.log
+*.log.*
+
+# Database dumps & local backups
+backups/
+dumps/
+*.dump
+*.pgdump
+*.backup
+*.bak
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.sql.zst
+*.tar.gz
+*.tgz
+/*.sql
+/*.zip
+config/*.sql
+config/*.zip
+
+# Local Docker overrides & runtime data (if ever bind-mounted)
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+pgdata/
+postgresql-data/
+postgres-data/
+odoo-data/
+filestore/
+sessions/
+*.pid
+
+# Upstream Odoo reference snapshots (kept locally, not tracked in Git)
+/odoo/
+/documentation/
 
 # Sphinx / documentation build output
 _build/
@@ -14,3 +66,6 @@ _build/
 # OS / editor artifacts
 .DS_Store
 Thumbs.db
+*.swp
+*.swo
+*~

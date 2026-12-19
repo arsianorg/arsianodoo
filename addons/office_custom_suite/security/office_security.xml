@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Privilege scope rendered as a single role selector on the user form (Odoo 20.0 schema). -->
+    <record id="res_groups_privilege_office_custom_suite" model="res.groups.privilege">
+        <field name="name">Office Custom Suite</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="base.module_category_customizations"/>
+    </record>
+
+    <!-- Standard staff role: implies internal user (base.group_user). -->
+    <record id="group_office_staff" model="res.groups">
+        <field name="name">Office Staff</field>
+        <field name="comment">Standard internal access to office custom tools.</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_office_custom_suite"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Manager role: inherits Office Staff and grants configuration/admin rights. -->
+    <record id="group_office_manager" model="res.groups">
+        <field name="name">Office Manager</field>
+        <field name="comment">Full management access to office custom tools and settings.</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_office_custom_suite"/>
+        <field name="implied_ids" eval="[(4, ref('group_office_staff'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

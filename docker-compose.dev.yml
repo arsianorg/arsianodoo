@@ -1,0 +1,11 @@
+# Laptop development overlay.
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+services:
+  odoo:
+    ports:
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - ./config/odoo.dev.conf:/etc/odoo/odoo.conf
+    command: ["odoo", "--dev=reload"]
