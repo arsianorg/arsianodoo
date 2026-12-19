@@ -67,3 +67,13 @@ Failed/Skipped: none (minor docutils RST indentation message in office_custom_su
 Repo State: main; clean working tree; committed AGENTS.md & RELAY_LOG.md ("chore: verify dev/prod compose boot and office_custom_suite install") and pushed to origin/main
 Needs Decision: Optional cleanup of RST indentation in office_custom_suite/__manifest__.py description; ready for first custom office tool spec
 ```
+
+```text
+[TASK: T-005 | STATUS: DONE]
+Goal: Export Odoo 20 app audit, set ARSIAN default company via post_init_hook, verify admin-only users, commit & push.
+Changed: docs/APPS_AUDIT.md, addons/office_custom_suite/__init__.py, addons/office_custom_suite/__manifest__.py, RELAY_LOG.md
+Verified: docs/APPS_AUDIT.md counts: 19 Enterprise-locked, 17 free uninstalled, 18 installed (54 total, 0 overlap); -u office_custom_suite (20.0.1.0.1) clean (0 ERROR/CRITICAL, 0 docutils RST errors); _post_init_hook idempotent run set base.main_company & partner to ARSIAN; active internal res_users = admin only (id=2); health 200 {"status":"pass","db_server_status":true}
+Failed/Skipped: none
+Repo State: main; clean working tree; committed docs/APPS_AUDIT.md, addons/office_custom_suite/, RELAY_LOG.md ("feat: set ARSIAN company default and export Odoo 20 app audit") and pushed to origin/main
+Needs Decision: none (ready to install selected free Community apps or scaffold first custom office tool)
+```
