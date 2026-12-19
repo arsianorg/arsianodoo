@@ -47,3 +47,23 @@ Failed/Skipped: none (Docker containers not started per task)
 Repo State: main; clean working tree; commit "chore: scaffold Odoo 20 dev/prod Docker stack and untrack upstream source" pushed to origin/main
 Needs Decision: Install Docker Desktop to run compose validation; optionally update AGENTS.md table to mark odoo/ & documentation/ as untracked
 ```
+
+```text
+[TASK: T-004 | STATUS: BLOCKED]
+Goal: Validate dev/prod Compose stacks, boot odoo_dev with office_custom_suite, verify /web/health, update AGENTS.md, commit & push.
+Changed: .env (local, gitignored), AGENTS.md, RELAY_LOG.md
+Verified: .env created from .env.example with random local passwords (no placeholders); git check-ignore -v .env matched .gitignore:2:.env; AGENTS.md marks odoo/ & documentation/ local-only/gitignored; config.py confirms --without-demo=True is preferred over legacy =all in Odoo 20.0
+Failed/Skipped: docker --version / docker compose version failed (CommandNotFoundException; not in C:\Program Files\Docker, %LOCALAPPDATA%\Programs\Docker, C:\ProgramData\DockerDesktop, Machine/User PATH; wsl -l -v reports WSL is not installed); skipped steps 3-5 and step 7 commit/push to avoid committing an unverified boot message
+Repo State: main (20787b15f); uncommitted: M AGENTS.md, M RELAY_LOG.md (.env gitignored); not pushed
+Needs Decision: Install WSL 2 (`wsl --install`) + Docker Desktop, restart IDE/shell so `docker` is on PATH, then re-run T-004 (or confirm committing AGENTS.md/RELAY_LOG.md separately)
+```
+
+```text
+[TASK: T-004 | STATUS: DONE]
+Goal: Validate dev/prod Compose stacks, boot odoo_dev with office_custom_suite, verify /web/health, update AGENTS.md, commit & push.
+Changed: .env (local, gitignored), AGENTS.md, RELAY_LOG.md
+Verified: docker 29.10.2 & compose v5.8.1; git check-ignore -v .env; dev/prod compose config --quiet (exit 0); db & odoo healthy; odoo_dev -i base,office_custom_suite --without-demo=True loaded office_custom_suite in 0.31s (0 ERROR/CRITICAL); GET http://127.0.0.1:8069/web/health?db_server_status=1 -> 200 {"status":"pass","db_server_status":true}
+Failed/Skipped: none (minor docutils RST indentation message in office_custom_suite __manifest__.py description at DEBUG level)
+Repo State: main; clean working tree; committed AGENTS.md & RELAY_LOG.md ("chore: verify dev/prod compose boot and office_custom_suite install") and pushed to origin/main
+Needs Decision: Optional cleanup of RST indentation in office_custom_suite/__manifest__.py description; ready for first custom office tool spec
+```

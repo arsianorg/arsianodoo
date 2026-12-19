@@ -21,8 +21,8 @@ This repository runs **Odoo 20.0 Community Edition** with **PostgreSQL 16** acro
 | `nginx/default.conf` | Reverse proxy config forwarding `X-Forwarded-*` headers and WebSocket `Upgrade` headers on `/websocket` | Yes |
 | `addons/office_custom_suite/` | Our custom Odoo 20.0 module skeleton with `Office Staff` / `Office Manager` roles | Yes |
 | `backups/` | Local database & filestore backup folder (created when backing up) | **No** (gitignored) |
-| `odoo/` | Upstream Odoo 20.0 source snapshot (reference only — **do not edit**) | Yes |
-| `documentation/` | Upstream Odoo 20.0 official docs snapshot (reference only — **do not edit**) | Yes |
+| `odoo/` | Upstream Odoo 20.0 source snapshot (reference only — **do not edit**) | **No** (local-only, gitignored) |
+| `documentation/` | Upstream Odoo 20.0 official docs snapshot (reference only — **do not edit**) | **No** (local-only, gitignored) |
 
 ### Where business data lives (and critical safety rule)
 
