@@ -97,3 +97,13 @@ Failed/Skipped: none
 Repo State: main; clean working tree; committed .gitignore, docs/CORPORATE_GIFTS_AUDIT.md, RELAY_LOG.md ("chore: remove OEEL-1 corporate_gifts extract and record CE audit") and pushed to origin/main
 Needs Decision: Confirm which Free CE modules (base_automation, purchase_product_matrix, sale_product_matrix, website_crm, website_sale) to install
 ```
+
+```text
+[TASK: T-008 | STATUS: DONE]
+Goal: Build ARSIAN Corporate Gifts Core v1 (20.0.2.0.0), India/INR/l10n_in setup, branding fields/views, hide Enterprise apps, commit & push.
+Changed: addons/office_custom_suite/__manifest__.py, __init__.py, models/__init__.py, models/sale_order.py, views/sale_order_views.xml, views/ir_module_views.xml, RELAY_LOG.md
+Verified: all 14 depends to_buy=false; -u office_custom_suite loaded in 1.42s (0 ERROR/CRITICAL); company=ARSIAN/IN/INR/chart_template=in (idempotent _post_init_hook); SO & SOL arsian_* fields present; mrp.bom has 'phantom' (Kit); base.open_module_tree domain=[('to_buy', '=', False)] (hides 19 Enterprise apps); active internal users=[admin]; health 200 {"status":"pass","db_server_status":true}
+Failed/Skipped: none
+Repo State: main; clean working tree; committed addons/office_custom_suite/ & RELAY_LOG.md ("feat: build ARSIAN corporate gifts CE core, GST/INR setup, and hide Enterprise apps") and pushed to origin/main
+Needs Decision: none (ready to configure GSTIN/state, gift kit BoMs, print-method products, or smoke-test quote->PO->MO->invoice)
+```

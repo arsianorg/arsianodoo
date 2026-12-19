@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_arsian_branding" model="ir.ui.view">
+        <field name="name">sale.order.form.arsian.branding</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_details']" position="inside">
+                <field name="arsian_target_dispatch_date" readonly="state == 'cancel' or locked"/>
+                <field name="arsian_artwork_status" readonly="state == 'cancel' or locked"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='other_information']" position="before">
+                <page string="Branding &amp; Artwork" name="arsian_branding_artwork">
+                    <group>
+                        <field name="arsian_branding_notes" placeholder="Logo colors, Pantone codes, packaging instructions, and dispatch notes..."/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='tax_ids']" position="after">
+                <field name="arsian_print_method" optional="show" invisible="display_type"/>
+                <field name="arsian_branding_spec" optional="show" invisible="display_type"/>
+                <field name="arsian_artwork_filename" column_invisible="True"/>
+                <field name="arsian_artwork_file" widget="binary" filename="arsian_artwork_filename" optional="hide" invisible="display_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_tree_arsian_branding" model="ir.ui.view">
+        <field name="name">sale.order.list.arsian.branding</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='commitment_date']" position="after">
+                <field name="arsian_target_dispatch_date" optional="show"/>
+                <field name="arsian_artwork_status"
+                       widget="badge"
+                       optional="show"
+                       decoration-success="arsian_artwork_status == 'approved'"
+                       decoration-info="arsian_artwork_status == 'proof_sent'"
+                       decoration-warning="arsian_artwork_status in ('pending_artwork', 'revision_needed')"
+                       decoration-muted="arsian_artwork_status == 'not_required'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
