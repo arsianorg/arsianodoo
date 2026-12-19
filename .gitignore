@@ -39,9 +39,8 @@ dumps/
 *.tar.gz
 *.tgz
 /*.sql
-/*.zip
+*.zip
 config/*.sql
-config/*.zip
 
 # Local Docker overrides & runtime data (if ever bind-mounted)
 docker-compose.override.yml

@@ -77,3 +77,23 @@ Failed/Skipped: none
 Repo State: main; clean working tree; committed docs/APPS_AUDIT.md, addons/office_custom_suite/, RELAY_LOG.md ("feat: set ARSIAN company default and export Odoo 20 app audit") and pushed to origin/main
 Needs Decision: none (ready to install selected free Community apps or scaffold first custom office tool)
 ```
+
+```text
+[TASK: T-006 | STATUS: BLOCKED]
+Goal: Extract corporate_gifts-20.0.1.7.zip, audit deps against odoo:20.0 CE & odoo_dev, install if CE-compatible, commit & push.
+Changed: .gitignore, addons/corporate_gifts/, addons/base_industry_data/, docs/CORPORATE_GIFTS_AUDIT.md, RELAY_LOG.md
+Verified: corporate_gifts-20.0.1.7.zip ignored (.gitignore:42:*.zip); extracted cleanly (no wrapper); 28 data / 30 demo files in corporate_gifts, 3 data / 5 demo in base_industry_data; both OEEL-1; no data/ file touches base.main_company (only demo/res_company.xml sets it to "Markd")
+Failed/Skipped: install, commit, and push skipped per BLOCKED branch (missing/Enterprise deps + OEEL-1 license)
+Repo State: main (aec91f4c7); uncommitted: M .gitignore, M RELAY_LOG.md, ?? addons/base_industry_data/, addons/corporate_gifts/, docs/CORPORATE_GIFTS_AUDIT.md (.zip & .env ignored); not pushed
+Needs Decision: Blocked on Enterprise/missing deps—corporate_gifts: web_studio (to_buy=true), crm_enterprise, documents_hr, documents_product, documents_project_sale, documents_spreadsheet, project_enterprise, sale_planning, base_industry_data; base_industry_data: knowledge (to_buy=true). Decide whether to remove OEEL-1 addons, adapt CE workflows into office_custom_suite, or move to Enterprise.
+```
+
+```text
+[TASK: T-007 | STATUS: DONE]
+Goal: Remove OEEL-1 extracted folders, keep local zip ignored, record Free CE deps in audit doc, commit & push.
+Changed: .gitignore, docs/CORPORATE_GIFTS_AUDIT.md, RELAY_LOG.md (deleted addons/corporate_gifts & addons/base_industry_data)
+Verified: corporate_gifts-20.0.1.7.zip kept & ignored; addons/ contains only untouched office_custom_suite; health 200 {"status":"pass","db_server_status":true}; Free CE deps: base_automation, crm_iap_enrich, crm_iap_mine, purchase_product_matrix, sale_crm, sale_product_matrix, sale_purchase, website_crm, website_sale (plus installed base, hr)
+Failed/Skipped: none
+Repo State: main; clean working tree; committed .gitignore, docs/CORPORATE_GIFTS_AUDIT.md, RELAY_LOG.md ("chore: remove OEEL-1 corporate_gifts extract and record CE audit") and pushed to origin/main
+Needs Decision: Confirm which Free CE modules (base_automation, purchase_product_matrix, sale_product_matrix, website_crm, website_sale) to install
+```
