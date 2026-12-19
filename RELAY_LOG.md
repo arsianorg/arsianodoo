@@ -107,3 +107,13 @@ Failed/Skipped: none
 Repo State: main; clean working tree; committed addons/office_custom_suite/ & RELAY_LOG.md ("feat: build ARSIAN corporate gifts CE core, GST/INR setup, and hide Enterprise apps") and pushed to origin/main
 Needs Decision: none (ready to configure GSTIN/state, gift kit BoMs, print-method products, or smoke-test quote->PO->MO->invoice)
 ```
+
+```text
+[TASK: T-009-AUDIT | STATUS: DONE]
+Goal: Read-only audit of the 19 Enterprise-locked apps vs existing Odoo 20.0 CE foundations in ./odoo/addons/.
+Changed: docs/CE_FOUNDATION_AUDIT.md, RELAY_LOG.md (read-only on code/DB; no commit)
+Verified: 19 locked apps: accountant, web_mobile, web_studio, hr_appraisal, helpdesk, appointment, social, marketing_automation, knowledge, sale_amazon, voip, sale_subscription, planning, timesheet_grid, sign, stock_barcode, mrp_workorder, mrp_plm, quality_control; confirmed CE account groups/models/menus, analytic, ir.attachment, mail_thread_main_attachment, portal, NameAndSignature/signature_field.js, list/form/graph/pivot/calendar/kanban/activity views, base_automation, barcodes, hr_timesheet, sale_timesheet
+Failed/Skipped: none (no commit/DB/code edits per task)
+Repo State: main (f4e5eb0c8); uncommitted: M RELAY_LOG.md, ?? docs/CE_FOUNDATION_AUDIT.md; not pushed
+Needs Decision: Choose which CE gap(s) to build into office_custom_suite next (e.g., accounting menu visibility, artwork sign-off/portal, QC checklist, or commit T-009-AUDIT doc)
+```
